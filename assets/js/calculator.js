@@ -80,7 +80,7 @@ function evaluate(src) {
 }
 
 // ---- Payment: UPI QR ----
-// You check the UPI payment yourself and send the person an unlock code.
+// After paying, the person enters the reveal code to see the answer.
 let pendingAnswer = null;
 let paidExpr = "";
 
@@ -116,41 +116,33 @@ startPayBtn.addEventListener("click", () => {
   payStep.hidden = false;
 });
 
-// Step 2: enter the unlock code you received after paying
+// Step 2: after paying, enter the reveal code to see the answer.
+// Only a scrambled (SHA-256) form of the code is stored here.
+const REVEAL_CODE_HASH = "5b6118abaa31f760cdba9130d29e55d12639c8317d56e91da13593b41aa7eeb3";
 const codeForm = document.getElementById("code-form");
 const codeInput = document.getElementById("code-input");
 const statusEl = document.getElementById("pay-status");
-const USED_KEY = "calc-used-codes";
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-const usedCodes = () => { try { return JSON.parse(localStorage.getItem(USED_KEY)) || []; } catch { return []; } };
 function showStatus(msg) { statusEl.textContent = msg; statusEl.hidden = !msg; }
 
 codeInput.addEventListener("input", () => {
-  // Auto-format as XXXX-XXXX
-  const raw = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
-  codeInput.value = raw.length > 4 ? raw.slice(0, 4) + "-" + raw.slice(4) : raw;
+  codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
   showStatus("");
 });
 
 codeForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const code = codeInput.value.replace("-", "");
-  if (code.length !== 8) return showStatus("Codes have 8 characters, like ABCD-1234.");
+  const code = codeInput.value.trim();
+  if (code.length !== 6) return showStatus("The reveal code has 6 digits.");
   payBtn.disabled = true;
-  payBtn.textContent = "Checking…";
-  const hash = await sha256("sarthaks-calc:" + code);
-  const valid = window.UNLOCK_CODES && window.UNLOCK_CODES.has(hash);
-  const used = usedCodes().includes(hash);
+  const ok = (await sha256("sarthaks-calc:" + code)) === REVEAL_CODE_HASH;
   payBtn.disabled = false;
-  payBtn.textContent = "Unlock answer";
-  if (!valid) return showStatus("❌ That code isn't valid. Check it and try again.");
-  if (used) return showStatus("This code was already used. Each code unlocks one answer.");
+  if (!ok) return showStatus("❌ Wrong code. Try again.");
 
-  localStorage.setItem(USED_KEY, JSON.stringify([...usedCodes(), hash]));
   codeInput.value = "";
   paywall.hidden = true;
   exprEl.textContent = pretty(paidExpr) + " =";

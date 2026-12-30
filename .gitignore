@@ -7,4 +7,3 @@ Thumbs.db
 node_modules/
 .env.local
 .vercel/
-tools/codes-private.txt

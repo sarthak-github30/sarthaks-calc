@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/calculator.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/codes.js" defer></script>
   <script src="assets/js/calculator.js" defer></script>
 </head>
 <body>
@@ -80,13 +79,12 @@
         <div id="pay-step" hidden>
           <p class="pw-price">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
           <img src="assets/img/upi-qr.png" alt="UPI QR code to pay ₹100" class="qr" width="220" height="220">
-          <a class="upi-btn" href="upi://pay?pa=9407414507@ptyes&amp;pn=SARTHAK%20DONGARE&amp;am=100&amp;cu=INR&amp;tn=Sarthak%27s%20Calc">Open UPI app (on phone)</a>
           <div class="code-box">
-            <p class="code-help">After paying, send your <strong>UPI transaction ID</strong> to <a href="mailto:Sarthakdongare03@gmail.com?subject=Unlock%20code%20for%20Sarthak%27s%20Calc">Sarthakdongare03@gmail.com</a>. You'll get an unlock code.</p>
+            <p class="code-help">Payment done? Enter the <strong>6-digit reveal code</strong> to see your answer.</p>
             <form id="code-form" class="code-form" autocomplete="off">
-              <label for="code-input" class="sr-only">Unlock code</label>
-              <input id="code-input" placeholder="XXXX-XXXX" maxlength="9" inputmode="text" autocapitalize="characters" spellcheck="false" required>
-              <button id="pay-btn" class="pay-btn" type="submit">Unlock answer</button>
+              <label for="code-input" class="sr-only">Reveal code</label>
+              <input id="code-input" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" spellcheck="false" required>
+              <button id="pay-btn" class="pay-btn" type="submit">Reveal answer</button>
             </form>
             <p id="pay-status" class="pay-status" role="alert" hidden></p>
           </div>

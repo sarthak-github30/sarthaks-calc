@@ -7,8 +7,8 @@
 
 ## ✨ Features
 - **Calculator**: `+ − × ÷`, brackets, decimals, backspace, keyboard support, safe parser (no `eval`)
-- **UPI paywall**: press **=** → **Pay ₹100** → scan the UPI QR → enter your **unlock code** → see the answer
-- **Unlock codes**: the owner checks each payment and sends an 8-character code (`ABCD-1234`). Each code unlocks one answer per device.
+- **UPI paywall**: press **=** → **Pay ₹100** → scan the UPI QR → enter the **reveal code** → see the answer
+- **Reveal code**: one fixed 6-digit code reveals the answer after payment (stored only as a SHA-256 hash)
 - **History**: unlocked answers are saved on your device, so the same sum is free next time
 - **Light / dark theme**, remembered between visits
 - **Responsive**: phone, tablet, desktop, with a mobile menu
@@ -22,20 +22,18 @@
 | HTML5 | Page structure, one file per page |
 | CSS3 (custom properties) | Theming, responsive layout, no CSS framework |
 | Vanilla JavaScript | Fast and simple, no build step |
-| Web Crypto (SHA-256) | Checks unlock codes without storing them in plain text |
+| Web Crypto (SHA-256) | Checks the reveal code without storing it in plain text |
 | Service Worker + Web Manifest | Installable app and offline pages |
 | GitHub Pages + Actions | Free hosting, auto-deploy on every push |
 
-## 🔑 Unlock codes (for the owner)
+## 🔑 Reveal code (for the owner)
+The code is checked against `REVEAL_CODE_HASH` in `assets/js/calculator.js`. To change it:
 ```bash
-node tools/make-codes.mjs 20      # make 20 new codes
+node -e "console.log(require('crypto').createHash('sha256').update('sarthaks-calc:NEWCODE').digest('hex'))"
 ```
-- The new codes are printed and saved in `tools/codes-private.txt` (**git-ignored, never uploaded**).
-- Only scrambled (SHA-256) versions go into `assets/js/codes.js`.
-- Commit and push `assets/js/codes.js` to activate the new codes.
-- When someone sends you a UPI transaction ID, check it in your UPI app and send them one unused code.
+Paste the output into `REVEAL_CODE_HASH`, then commit and push.
 
-> ⚠️ This is a static site with no server, so it can't check payments by itself. A code works once per device; a determined person could reuse a code on another device.
+> ⚠️ This is a static site, so it can't check payments itself. Anyone who learns the code can reveal answers.
 
 ## 🚀 Run locally
 ```bash
@@ -55,9 +53,8 @@ sarthaks-calc/
 ├── terms.html  privacy.html  refund.html  404.html
 ├── assets/
 │   ├── css/  main.css (global), calculator.css
-│   ├── js/   main.js (header, footer, theme), calculator.js, codes.js, contact.js
+│   ├── js/   main.js (header, footer, theme), calculator.js, contact.js
 │   └── img/  icon.svg, upi-qr.png
-├── tools/make-codes.mjs  # unlock-code generator
 ├── manifest.webmanifest  sw.js  robots.txt
 ├── .github/              # deploy workflow, issue & PR templates
 ├── CONTRIBUTING.md  LICENSE  README.md
