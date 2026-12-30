@@ -13,7 +13,8 @@
 - **Light / dark theme**, remembered between visits
 - **Responsive**: phone, tablet, desktop, with a mobile menu
 - **Installable app (PWA)** with offline support
-- **Pages**: Home, Calculator, Pricing + FAQ, About, Contact, Terms, Privacy, Refund, 404
+- **Membership**: Bronze ₹300 / 5 months, Silver ₹900 / 7 months, Gold ₹1,000 / 14 months, paid by UPI
+- **Pages**: Home, Calculator, Pricing + FAQ, Membership, About, Contact, Terms, Privacy, Refund, 404
 - **Accessible**: keyboard navigation, skip link, ARIA labels, reduced-motion support
 
 ## 🛠 Tech stack
@@ -49,6 +50,7 @@ sarthaks-calc/
 ├── index.html            # Home (landing page)
 ├── calculator.html       # The calculator + paywall
 ├── pricing.html          # Pricing + FAQ
+├── membership.html       # Bronze / Silver / Gold plans
 ├── about.html  contact.html
 ├── terms.html  privacy.html  refund.html  404.html
 ├── assets/

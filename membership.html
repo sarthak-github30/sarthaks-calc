@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership — Sarthak's Calc</title>
+  <meta name="description" content="Bronze, Silver and Gold memberships: unlimited answers for months.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Membership — Sarthak's Calc">
+  <meta property="og:description" content="Bronze, Silver and Gold memberships: unlimited answers for months.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/icon.svg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/calculator.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/membership.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <h1>Membership</h1>
+      <p>Calculate a lot? Become a member and stop paying ₹100 for every answer.</p>
+    </section>
+
+    <section class="container">
+      <div class="plans">
+        <div class="card price-card plan plan-bronze">
+          
+          <div class="plan-icon">🥉</div>
+          <h3>Bronze</h3>
+          <div class="price">₹300</div>
+          <p class="plan-period">for 5 months · about ₹60/month</p>
+          <ul class="check-list">
+            <li>Unlimited answers for 5 months</li>
+            <li>No ₹100 charge per answer</li>
+            <li>All answers saved in your history</li>
+            
+          </ul>
+          <button class="btn btn-ghost join-btn" data-plan="Bronze" data-price="300" data-months="5">Join Bronze</button>
+        </div>
+        <div class="card price-card plan plan-silver">
+          
+          <div class="plan-icon">🥈</div>
+          <h3>Silver</h3>
+          <div class="price">₹900</div>
+          <p class="plan-period">for 7 months · about ₹129/month</p>
+          <ul class="check-list">
+            <li>Unlimited answers for 7 months</li>
+            <li>No ₹100 charge per answer</li>
+            <li>All answers saved in your history</li>
+            
+          </ul>
+          <button class="btn btn-ghost join-btn" data-plan="Silver" data-price="900" data-months="7">Join Silver</button>
+        </div>
+        <div class="card price-card plan plan-gold featured">
+          <span class="badge">⭐ Best value</span>
+          <div class="plan-icon">🥇</div>
+          <h3>Gold</h3>
+          <div class="price">₹1,000</div>
+          <p class="plan-period">for 14 months · about ₹71/month</p>
+          <ul class="check-list">
+            <li>Unlimited answers for 14 months</li>
+            <li>No ₹100 charge per answer</li>
+            <li>All answers saved in your history</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary join-btn" data-plan="Gold" data-price="1000" data-months="14">Join Gold</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How membership works</h2>
+        <div class="grid-3">
+          <div class="card"><div class="step-num">1</div><h3>Pick a plan</h3><p>Choose Bronze, Silver or Gold and tap Join.</p></div>
+          <div class="card"><div class="step-num">2</div><h3>Pay by UPI</h3><p>Scan the QR code with any UPI app and pay the plan price.</p></div>
+          <div class="card"><div class="step-num">3</div><h3>Get access</h3><p>Email us your UPI transaction ID. We'll activate your membership and send you your access code.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="join-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="join-title">
+        <div class="lock" id="join-icon">⭐</div>
+        <h2 id="join-title">Join</h2>
+        <p id="join-desc"></p>
+        <p class="pw-price">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
+        <img src="assets/img/upi-qr.png" alt="UPI QR code" class="qr" width="220" height="220">
+        <p class="code-help">After paying, email your <strong>UPI transaction ID</strong> to activate your membership.</p>
+        <a class="btn btn-primary" id="join-mail" style="width:100%;margin-bottom:.6rem" href="#">Email my payment details</a>
+        <button class="cancel-btn" id="join-close">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
