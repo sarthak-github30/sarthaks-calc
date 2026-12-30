@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator — Sarthak's Calc</title>
+  <meta name="description" content="Type any calculation for free. Pay ₹100 to reveal the answer.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Calculator — Sarthak's Calc">
+  <meta property="og:description" content="Type any calculation for free. Pay ₹100 to reveal the answer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/icon.svg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/calculator.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/codes.js" defer></script>
+  <script src="assets/js/calculator.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <h1>Calculator</h1>
+      <p>Free to type. Answers cost ₹100. 😉</p>
+    </section>
+
+    <div class="container calc-layout">
+      <div>
+        <div class="calc">
+          <div class="display">
+            <div id="expression" class="expression" aria-live="polite"></div>
+            <div id="result" class="result">0</div>
+          </div>
+          <div class="keys">
+          <button class="key fn" data-action="clear" aria-label="Clear">AC</button>
+          <button class="key fn" data-value="(">(</button>
+          <button class="key fn" data-value=")">)</button>
+          <button class="key op" data-value="/">÷</button>
+          <button class="key" data-value="7">7</button>
+          <button class="key" data-value="8">8</button>
+          <button class="key" data-value="9">9</button>
+          <button class="key op" data-value="*">×</button>
+          <button class="key" data-value="4">4</button>
+          <button class="key" data-value="5">5</button>
+          <button class="key" data-value="6">6</button>
+          <button class="key op" data-value="-">−</button>
+          <button class="key" data-value="1">1</button>
+          <button class="key" data-value="2">2</button>
+          <button class="key" data-value="3">3</button>
+          <button class="key op" data-value="+">+</button>
+          <button class="key" data-value="0">0</button>
+          <button class="key" data-value=".">.</button>
+          <button class="key fn" data-action="back" aria-label="Backspace">⌫</button>
+          <button class="key equals" data-action="equals" aria-label="Equals">=</button>
+          </div>
+        </div>
+        <p class="calc-hint">Keyboard works too: numbers, + − * /, Enter, Backspace, Esc</p>
+      </div>
+
+      <aside class="card history" aria-labelledby="history-title">
+        <h2 id="history-title">Your unlocked answers <button class="link-btn" id="clear-history">Clear</button></h2>
+        <ul id="history-list"></ul>
+        <p class="empty" id="history-empty">Nothing yet. Answers you unlock will be saved here, on this device.</p>
+      </aside>
+    </div>
+
+    <div id="paywall" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+        <div class="lock">🔒</div>
+        <h2 id="pw-title">Your answer is ready!</h2>
+        <p>Unlock the result of</p>
+        <p id="pw-expr" class="pw-expr"></p>
+        <div class="blurred" aria-hidden="true">8,888</div>
+        <p class="pw-price">Pay <strong>₹100</strong> via UPI to see it</p>
+        <button id="start-pay-btn" class="pay-btn">Pay ₹100</button>
+        <div id="pay-step" hidden>
+          <p class="pw-price">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
+          <img src="assets/img/upi-qr.png" alt="UPI QR code to pay ₹100" class="qr" width="220" height="220">
+          <a class="upi-btn" href="upi://pay?pa=9407414507@ptyes&amp;pn=SARTHAK%20DONGARE&amp;am=100&amp;cu=INR&amp;tn=Sarthak%27s%20Calc">Open UPI app (on phone)</a>
+          <div class="code-box">
+            <p class="code-help">After paying, send your <strong>UPI transaction ID</strong> to <a href="mailto:Sarthakdongare03@gmail.com?subject=Unlock%20code%20for%20Sarthak%27s%20Calc">Sarthakdongare03@gmail.com</a>. You'll get an unlock code.</p>
+            <form id="code-form" class="code-form" autocomplete="off">
+              <label for="code-input" class="sr-only">Unlock code</label>
+              <input id="code-input" placeholder="XXXX-XXXX" maxlength="9" inputmode="text" autocapitalize="characters" spellcheck="false" required>
+              <button id="pay-btn" class="pay-btn" type="submit">Unlock answer</button>
+            </form>
+            <p id="pay-status" class="pay-status" role="alert" hidden></p>
+          </div>
+        </div>
+        <button id="cancel-btn" class="cancel-btn">No thanks, I'll do it in my head</button>
+        <p class="secure-note">By paying you agree to our <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

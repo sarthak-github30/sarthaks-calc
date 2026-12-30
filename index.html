@@ -3,67 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sarthak's Calc - a free calculator. The answer costs extra.">
-  <title>Sarthak's Calc</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <title>Sarthak's Calc — Free calculator, premium answers</title>
+  <meta name="description" content="A free online calculator. Type any sum for free, pay ₹100 to see the answer. Pay with any UPI app.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Sarthak's Calc — Free calculator, premium answers">
+  <meta property="og:description" content="A free online calculator. Type any sum for free, pay ₹100 to see the answer. Pay with any UPI app.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/icon.svg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <h1>Sarthak's Calc</h1>
-    <p class="tagline">Free to type. Answers cost extra. 😉</p>
+  <header id="site-header"></header>
 
-    <div class="calc">
-      <div class="display">
-        <div id="expression" class="expression" aria-live="polite"></div>
-        <div id="result" class="result">0</div>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">💸 Pay with any UPI app</span>
+          <h1>Typing is free.<br><em>Answers</em> are premium.</h1>
+          <p>Sarthak's Calc is a clean, fast calculator. Enter any sum you like, as long as you like. When you want the answer, unlock it for ₹100.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="calculator.html">Start calculating →</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="line">1234 × 5678 =</div>
+          <div class="big">7,006,652</div>
+          <div class="lock">🔒 Pay ₹100 to reveal</div>
+        </div>
       </div>
+    </section>
 
-      <div class="keys">
-        <button class="key fn" data-action="clear">AC</button>
-        <button class="key fn" data-value="(">(</button>
-        <button class="key fn" data-value=")">)</button>
-        <button class="key op" data-value="/">÷</button>
-
-        <button class="key" data-value="7">7</button>
-        <button class="key" data-value="8">8</button>
-        <button class="key" data-value="9">9</button>
-        <button class="key op" data-value="*">×</button>
-
-        <button class="key" data-value="4">4</button>
-        <button class="key" data-value="5">5</button>
-        <button class="key" data-value="6">6</button>
-        <button class="key op" data-value="-">−</button>
-
-        <button class="key" data-value="1">1</button>
-        <button class="key" data-value="2">2</button>
-        <button class="key" data-value="3">3</button>
-        <button class="key op" data-value="+">+</button>
-
-        <button class="key" data-value="0">0</button>
-        <button class="key" data-value=".">.</button>
-        <button class="key fn" data-action="back">⌫</button>
-        <button class="key equals" data-action="equals">=</button>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Why Sarthak's Calc?</h2>
+        <p class="section-sub">Everything you need from a calculator, and one thing you didn't expect.</p>
+        <div class="grid-3">
+          <div class="card"><div class="icon">⚡</div><h3>Fast &amp; clean</h3><p>A distraction-free keypad that works with your mouse, touch screen or keyboard.</p></div>
+          <div class="card"><div class="icon">🔒</div><h3>Pay with UPI</h3><p>Scan one QR code with GPay, PhonePe, Paytm or BHIM. No sign-up needed.</p></div>
+          <div class="card"><div class="icon">🧠</div><h3>Accurate answers</h3><p>Proper order of operations, brackets and decimals, rounded to 12 digits.</p></div>
+          <div class="card"><div class="icon">📱</div><h3>Works everywhere</h3><p>Phone, tablet or laptop. You can even install it like an app.</p></div>
+          <div class="card"><div class="icon">🌗</div><h3>Light &amp; dark</h3><p>Pick the theme you like. We remember it for next time.</p></div>
+          <div class="card"><div class="icon">🕘</div><h3>History</h3><p>Every answer you unlock is saved on your device, so you never pay twice to see it again.</p></div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three simple steps between you and the truth.</p>
+        <div class="grid-3">
+          <div class="card"><div class="step-num">1</div><h3>Type your sum</h3><p>Use + − × ÷, brackets and decimals. Free, unlimited.</p></div>
+          <div class="card"><div class="step-num">2</div><h3>Press =</h3><p>Tap Pay, then scan the UPI QR code and pay ₹100.</p></div>
+          <div class="card"><div class="step-num">3</div><h3>Enter your code</h3><p>Send us your UPI transaction ID, get an unlock code, and your answer appears.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt cta">
+      <div class="container">
+        <div class="card">
+          <h2>Ready to know the answer?</h2>
+          <p>Your first sum is waiting. Typing it costs nothing.</p>
+          <a class="btn btn-primary" href="calculator.html">Open the calculator</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div id="paywall" class="modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pw-title">
-      <div class="lock">🔒</div>
-      <h2 id="pw-title">Your answer is ready!</h2>
-      <p>Unlock the result of</p>
-      <p id="pw-expr" class="pw-expr"></p>
-      <div class="blurred" id="pw-blur">8,888</div>
-      <p class="price">Pay <strong>₹100</strong> to see it (UPI, cards, netbanking)</p>
-      <button id="pay-btn" class="pay-btn">Pay ₹100 to reveal</button>
-      <p id="pay-status" class="pay-status" hidden></p>
-      <button id="cancel-btn" class="cancel-btn">No thanks, I'll do it in my head</button>
-      <p class="demo-note">Payments are processed securely by Razorpay.</p>
-    </div>
-  </div>
-
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="script.js"></script>
+  <footer id="site-footer"></footer>
 </body>
 </html>

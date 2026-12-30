@@ -1,0 +1,78 @@
+/* Calculator page */
+.calc-layout {
+  display: grid; grid-template-columns: 380px 1fr; gap: 2rem;
+  max-width: 900px; margin: 0 auto 4rem; align-items: start;
+}
+@media (max-width: 820px) { .calc-layout { grid-template-columns: 1fr; max-width: 420px; } }
+
+.calc {
+  --key: #334155; --key-hover: #475569; --fn: #64748b; --display: #0b1220;
+  background: #1e293b; color: #f8fafc;
+  border-radius: 24px; padding: 1.25rem; box-shadow: var(--shadow);
+}
+.display {
+  background: var(--display); border-radius: 16px; padding: 1rem; margin-bottom: 1rem;
+  text-align: right; min-height: 96px; overflow-wrap: anywhere;
+}
+.expression { color: #94a3b8; min-height: 1.4em; font-size: 1rem; }
+.result { font-size: 2.4rem; font-weight: 600; }
+
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; }
+.key {
+  border: none; border-radius: 14px; padding: 1.1rem 0; font-size: 1.35rem;
+  color: #f8fafc; background: var(--key); cursor: pointer; transition: transform .08s, background .15s;
+}
+.key:hover { background: var(--key-hover); }
+.key:active { transform: scale(.94); }
+.key.fn { background: var(--fn); }
+.key.op { background: var(--accent); color: #111; font-weight: 700; }
+.key.equals { background: var(--brand); color: var(--brand-ink); font-weight: 700; }
+.calc-hint { color: var(--muted); font-size: .85rem; text-align: center; margin-top: .75rem; }
+
+/* History panel */
+.history h2 { font-size: 1.2rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.history ul { list-style: none; display: grid; gap: .5rem; max-height: 420px; overflow-y: auto; }
+.history li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .65rem .9rem;
+  font-family: ui-monospace, monospace;
+}
+.history li .h-expr { color: var(--muted); overflow-wrap: anywhere; }
+.history li .h-ans { font-weight: 700; white-space: nowrap; }
+.history .empty { color: var(--muted); }
+.link-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .85rem; text-decoration: underline; }
+
+/* Paywall modal */
+.modal {
+  position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, .8);
+  display: grid; place-items: center; padding: 1rem; overflow-y: auto; animation: fade .2s ease;
+}
+.modal-card {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem 1.5rem; max-width: 360px; width: 100%; text-align: center;
+}
+.modal-card .lock { font-size: 3rem; }
+.modal-card h2 { margin: .5rem 0; }
+.modal-card p { color: var(--muted); }
+.pw-expr { color: var(--text) !important; font-family: monospace; font-size: 1.1rem; margin: .25rem 0 1rem; overflow-wrap: anywhere; }
+.blurred { font-size: 2.5rem; font-weight: 700; filter: blur(10px); user-select: none; margin-bottom: .5rem; }
+.pw-price { color: var(--text) !important; margin-bottom: .75rem; }
+.pay-btn, .cancel-btn { display: block; width: 100%; border: none; border-radius: 12px; padding: .9rem; font-size: 1rem; cursor: pointer; }
+.pay-btn { background: var(--brand); color: var(--brand-ink); font-weight: 700; margin-bottom: .6rem; }
+.pay-btn:disabled { opacity: .7; cursor: wait; }
+.cancel-btn { background: transparent; color: var(--muted); }
+.cancel-btn:hover { color: var(--text); }
+.pay-status { color: var(--danger) !important; font-size: .9rem; margin: .25rem 0 .5rem; }
+.secure-note { font-size: .75rem; margin-top: .75rem; }
+.qr { width: 100%; max-width: 220px; height: auto; background: #fff; padding: 10px; border-radius: 12px; margin: 0 auto .75rem; }
+.upi-btn { display: block; padding: .8rem; margin-bottom: .6rem; border-radius: 12px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; }
+.code-box { border-top: 1px solid var(--border); margin-top: .5rem; padding-top: .9rem; }
+.code-help { font-size: .85rem; margin-bottom: .6rem; }
+.code-form { display: grid; gap: .5rem; }
+.code-form input {
+  font: 700 1.3rem ui-monospace, monospace; letter-spacing: .15em; text-align: center;
+  padding: .75rem; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--text);
+}
+.code-form input:focus { border-color: var(--brand); outline: none; }
+.code-form .pay-btn { margin-bottom: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

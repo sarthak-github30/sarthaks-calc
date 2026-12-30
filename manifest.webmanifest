@@ -1,0 +1,13 @@
+{
+  "name": "Sarthak's Calc",
+  "short_name": "SarthakCalc",
+  "description": "Free to type. Answers cost ₹100.",
+  "start_url": "./calculator.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
