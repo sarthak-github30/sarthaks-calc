@@ -1,4 +1,4 @@
-// Sarthak's Calc: free to type, answers behind a (demo) paywall.
+// Sarthak's Calc: free to type, answers behind a ₹100 Razorpay paywall.
 
 const exprEl = document.getElementById("expression");
 const resultEl = document.getElementById("result");
@@ -6,9 +6,9 @@ const paywall = document.getElementById("paywall");
 const pwExpr = document.getElementById("pw-expr");
 const payBtn = document.getElementById("pay-btn");
 const cancelBtn = document.getElementById("cancel-btn");
+const statusEl = document.getElementById("pay-status");
 
 let expr = "";
-let pendingAnswer = null;
 
 const PRETTY = { "*": "×", "/": "÷", "-": "−" };
 const pretty = (s) => s.replace(/[*/-]/g, (c) => PRETTY[c]);
@@ -31,89 +31,82 @@ function input(v) {
   render();
 }
 
-// ---- Safe expression evaluator (shunting-yard, no eval) ----
-function evaluate(src) {
-  const tokens = src.match(/\d*\.?\d+|[+\-*/()]/g);
-  if (!tokens || tokens.join("") !== src) throw new Error("Bad input");
+// ---- Payment (Razorpay) ----
+// The answer is NOT computed in the browser. The server computes it only
+// after it has confirmed the payment with Razorpay.
+// On Vercel the API is on the same site. The GitHub Pages copy calls the Vercel API.
+const API_BASE = location.hostname.endsWith("github.io") ? "https://sarthaks-calc.vercel.app" : "";
 
-  const out = [], ops = [];
-  const prec = { "+": 1, "-": 1, "*": 2, "/": 2, "u": 3 };
-  let prev = null;
-
-  for (const t of tokens) {
-    if (/\d/.test(t)) out.push(parseFloat(t));
-    else if (t === "(") ops.push(t);
-    else if (t === ")") {
-      while (ops.length && ops.at(-1) !== "(") out.push(ops.pop());
-      if (!ops.length) throw new Error("Brackets");
-      ops.pop();
-    } else {
-      let op = t;
-      if (t === "-" && (prev === null || "+-*/(".includes(prev))) op = "u"; // unary minus
-      else if (prev === null || "+-*/(".includes(prev)) throw new Error("Operator");
-      while (ops.length && ops.at(-1) !== "(" && op !== "u" && prec[ops.at(-1)] >= prec[op]) {
-        out.push(ops.pop());
-      }
-      ops.push(op);
-    }
-    prev = t;
-  }
-  while (ops.length) {
-    const op = ops.pop();
-    if (op === "(") throw new Error("Brackets");
-    out.push(op);
-  }
-
-  const st = [];
-  for (const t of out) {
-    if (typeof t === "number") st.push(t);
-    else if (t === "u") st.push(-st.pop());
-    else {
-      const b = st.pop(), a = st.pop();
-      if (a === undefined || b === undefined) throw new Error("Syntax");
-      st.push(t === "+" ? a + b : t === "-" ? a - b : t === "*" ? a * b : a / b);
-    }
-  }
-  if (st.length !== 1 || !isFinite(st[0])) throw new Error("Math error");
-  return parseFloat(st[0].toPrecision(12));
+async function api(path, body) {
+  const r = await fetch(API_BASE + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "Server error");
+  return data;
 }
+
+function setStatus(msg) { statusEl.textContent = msg; statusEl.hidden = !msg; }
 
 function equals() {
   if (!expr) return;
-  try {
-    pendingAnswer = evaluate(expr);
-  } catch {
-    resultEl.textContent = "Error";
-    return;
-  }
   pwExpr.textContent = pretty(expr) + " = ?";
-  paywall.hidden = false;
-  payStep.hidden = true;
-  startPayBtn.hidden = false;
+  setStatus("");
   payBtn.disabled = false;
-  payBtn.textContent = "Payment done, show my answer";
-  startPayBtn.focus();
+  payBtn.textContent = "Pay ₹100 to reveal";
+  paywall.hidden = false;
+  payBtn.focus();
 }
 
-const startPayBtn = document.getElementById("start-pay-btn");
-const payStep = document.getElementById("pay-step");
-
-// Step 1: tap Pay -> show the QR and UPI options
-startPayBtn.addEventListener("click", () => {
-  startPayBtn.hidden = true;
-  payStep.hidden = false;
-});
-
-// UPI payment can't be verified from a static site, so this trusts the user.
-payBtn.addEventListener("click", () => {
+payBtn.addEventListener("click", async () => {
+  const paidExpr = expr;
   payBtn.disabled = true;
-  payBtn.textContent = "Thank you! Revealing…";
-  setTimeout(() => {
-    paywall.hidden = true;
-    exprEl.textContent = pretty(expr) + " =";
-    resultEl.textContent = pendingAnswer.toLocaleString("en-IN", { maximumFractionDigits: 10 });
-    expr = String(pendingAnswer);
-  }, 1200);
+  payBtn.textContent = "Opening payment…";
+  setStatus("");
+  let order;
+  try {
+    order = await api("/api/create-order", { expr: paidExpr });
+  } catch (e) {
+    payBtn.disabled = false;
+    payBtn.textContent = "Pay ₹100 to reveal";
+    setStatus(e.message === "Invalid expression" ? "That expression isn't valid. Fix it first." : "Payment is unavailable right now. Try again later.");
+    return;
+  }
+
+  const rzp = new Razorpay({
+    key: order.keyId,
+    order_id: order.orderId,
+    amount: order.amount,
+    currency: order.currency,
+    name: "Sarthak's Calc",
+    description: "Unlock: " + pretty(paidExpr),
+    theme: { color: "#22c55e" },
+    handler: async (resp) => {
+      payBtn.textContent = "Verifying payment…";
+      try {
+        const { answer } = await api("/api/verify-payment", resp);
+        paywall.hidden = true;
+        exprEl.textContent = pretty(paidExpr) + " =";
+        resultEl.textContent = answer.toLocaleString("en-IN", { maximumFractionDigits: 10 });
+        expr = String(answer);
+      } catch {
+        payBtn.disabled = false;
+        payBtn.textContent = "Pay ₹100 to reveal";
+        setStatus("We couldn't confirm your payment. If money was deducted, it will be refunded by Razorpay.");
+      }
+    },
+    modal: {
+      ondismiss: () => {
+        payBtn.disabled = false;
+        payBtn.textContent = "Pay ₹100 to reveal";
+        setStatus("Payment cancelled. No answer for you. 😉");
+      },
+    },
+  });
+  rzp.on("payment.failed", () => setStatus("Payment failed. Please try again."));
+  rzp.open();
 });
 
 cancelBtn.addEventListener("click", () => {

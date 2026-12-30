@@ -105,6 +105,7 @@ h1 { font-size: 2rem; margin-bottom: .25rem; }
 .pay-btn:disabled { opacity: .7; cursor: wait; }
 .cancel-btn { background: transparent; color: var(--muted); }
 .cancel-btn:hover { color: var(--text); }
+.pay-status { color: #fca5a5 !important; font-size: .9rem; margin: .25rem 0 .5rem; }
 .demo-note { font-size: .75rem; margin-top: .75rem; }
 
 @keyframes fade { from { opacity: 0; } }
