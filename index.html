@@ -56,9 +56,13 @@
       <p id="pw-expr" class="pw-expr"></p>
       <div class="blurred" id="pw-blur">8,888</div>
       <p class="price">Pay <strong>₹100</strong> via UPI to see it</p>
-      <img src="assets/upi-qr.jpg" alt="UPI QR code for SARTHAK DONGARE" class="qr">
-      <a class="upi-btn" href="upi://pay?pa=9407414507@ptyes&amp;pn=SARTHAK%20DONGARE&amp;am=100&amp;cu=INR&amp;tn=Sarthak%27s%20Calc">Open UPI app (mobile)</a>
-      <button id="pay-btn" class="pay-btn">I've paid, show my answer</button>
+      <button id="start-pay-btn" class="pay-btn">Pay ₹100</button>
+      <div id="pay-step" hidden>
+        <p class="price">Scan with any UPI app</p>
+        <img src="assets/upi-qr.jpg" alt="UPI QR code for SARTHAK DONGARE" class="qr">
+        <a class="upi-btn" href="upi://pay?pa=9407414507@ptyes&amp;pn=SARTHAK%20DONGARE&amp;am=100&amp;cu=INR&amp;tn=Sarthak%27s%20Calc">Open UPI app (mobile)</a>
+        <button id="pay-btn" class="pay-btn">Payment done, show my answer</button>
+      </div>
       <button id="cancel-btn" class="cancel-btn">No thanks, I'll do it in my head</button>
       <p class="demo-note">A just-for-fun project. Paying is optional and can't be verified automatically.</p>
     </div>

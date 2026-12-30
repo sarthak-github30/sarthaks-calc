@@ -88,10 +88,21 @@ function equals() {
   }
   pwExpr.textContent = pretty(expr) + " = ?";
   paywall.hidden = false;
+  payStep.hidden = true;
+  startPayBtn.hidden = false;
   payBtn.disabled = false;
-  payBtn.textContent = "I've paid, show my answer";
-  payBtn.focus();
+  payBtn.textContent = "Payment done, show my answer";
+  startPayBtn.focus();
 }
+
+const startPayBtn = document.getElementById("start-pay-btn");
+const payStep = document.getElementById("pay-step");
+
+// Step 1: tap Pay -> show the QR and UPI options
+startPayBtn.addEventListener("click", () => {
+  startPayBtn.hidden = true;
+  payStep.hidden = false;
+});
 
 // UPI payment can't be verified from a static site, so this trusts the user.
 payBtn.addEventListener("click", () => {
