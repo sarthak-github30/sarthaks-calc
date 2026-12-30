@@ -1,16 +1,16 @@
 # Sarthak's Calc 🧮
 
 A calculator that's **100% free to use**: type any expression you like.
-But when you press **=**, the answer is locked behind a (demo) paywall. 💸
+But when you press **=**, the answer is locked behind a ₹100 UPI paywall. 💸
 
-> This is a fun project. The payment screen is a **demo**: it charges nobody and collects no card details.
+> This is a just-for-fun project. Paying is optional and is not verified automatically (it is a static site).
 
 ## ✨ Features
 - Clean, responsive calculator UI (works on mobile)
 - `+ − × ÷ %`, decimals, brackets, backspace, clear
 - Keyboard support (numbers, operators, `Enter`, `Backspace`, `Esc`)
 - Safe expression parser (no `eval`)
-- "Pay to reveal" modal that unlocks the answer
+- "Pay to reveal" modal with a UPI QR code and a UPI app button
 
 ## 🛠 Tech stack
 | Tech | Why |

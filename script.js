@@ -89,14 +89,14 @@ function equals() {
   pwExpr.textContent = pretty(expr) + " = ?";
   paywall.hidden = false;
   payBtn.disabled = false;
-  payBtn.textContent = "Pay ₹10 to reveal";
+  payBtn.textContent = "I've paid, show my answer";
   payBtn.focus();
 }
 
-// Demo payment: pretends to process, then reveals. No real charge.
+// UPI payment can't be verified from a static site, so this trusts the user.
 payBtn.addEventListener("click", () => {
   payBtn.disabled = true;
-  payBtn.textContent = "Processing payment…";
+  payBtn.textContent = "Thank you! Revealing…";
   setTimeout(() => {
     paywall.hidden = true;
     exprEl.textContent = pretty(expr) + " =";

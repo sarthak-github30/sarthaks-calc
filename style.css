@@ -86,6 +86,15 @@ h1 { font-size: 2rem; margin-bottom: .25rem; }
 .pw-expr { color: var(--text) !important; font-family: monospace; font-size: 1.1rem; margin: .25rem 0 1rem; overflow-wrap: anywhere; }
 .blurred { font-size: 2.5rem; font-weight: 700; filter: blur(10px); user-select: none; margin-bottom: 1.25rem; }
 
+.modal { overflow-y: auto; }
+.blurred { margin-bottom: .5rem !important; }
+.price { color: var(--text) !important; margin-bottom: .75rem; }
+.qr { width: 100%; max-width: 220px; border-radius: 12px; display: block; margin: 0 auto .75rem; }
+.upi-btn {
+  display: block; padding: .8rem; margin-bottom: .6rem;
+  border-radius: 12px; background: #2563eb; color: #fff;
+  text-decoration: none; font-weight: 600;
+}
 .pay-btn, .cancel-btn {
   display: block; width: 100%;
   border: none; border-radius: 12px;
