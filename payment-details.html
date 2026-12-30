@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Details — Sarthak's Calc</title>
+  <meta name="description" content="Submit your membership payment details. Our team will reach out after your payment is confirmed.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Payment Details — Sarthak's Calc">
+  <meta property="og:description" content="Submit your membership payment details. Our team will reach out after your payment is confirmed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/icon.svg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/payment-details.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero container">
+      <h1>Payment details</h1>
+      <p>Paid for a membership? Share your payment details below. Our team will reach out to you after confirming your payment.</p>
+    </section>
+
+    <section class="container contact-grid">
+      <aside class="card">
+        <h3 style="margin-bottom:.75rem">Your plan</h3>
+        <div id="plan-summary" class="plan-summary"></div>
+        <ul class="info-list" style="margin-top:1.25rem">
+          <li><strong>1. Pay</strong><span>Scan the QR on the <a href="membership.html">Membership page</a> and pay the plan price.</span></li>
+          <li><strong>2. Submit</strong><span>Fill in this form with your UPI transaction ID.</span></li>
+          <li><strong>3. We reach out</strong><span>Our team confirms your payment and contacts you within 24 hours to activate your membership.</span></li>
+        </ul>
+      </aside>
+
+      <div>
+        <form class="card form" id="pay-form" novalidate>
+          <label>Membership plan
+            <select name="plan" id="plan-select" required>
+              <option value="Bronze">🥉 Bronze: ₹300 for 5 months</option>
+              <option value="Silver">🥈 Silver: ₹900 for 7 months</option>
+              <option value="Gold">🥇 Gold: ₹1,000 for 14 months</option>
+            </select>
+          </label>
+          <label>Full name <input name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email <input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Phone / WhatsApp number <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" pattern="[0-9+ ]{10,15}"></label>
+          <label>UPI transaction ID <input name="txn" required inputmode="numeric" placeholder="12-digit UPI reference number" pattern="[0-9]{12}" maxlength="12"></label>
+          <label>Payment date <input name="date" type="date" required></label>
+          <label>Paid from (UPI app)
+            <select name="app">
+              <option>Google Pay</option><option>PhonePe</option><option>Paytm</option><option>BHIM</option><option>Other UPI app</option>
+            </select>
+          </label>
+          <label>Note (optional) <textarea name="note" placeholder="Anything we should know?" style="min-height:80px"></textarea></label>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Submit payment details</button>
+          <p style="color:var(--muted);font-size:.85rem">Submitting opens your email app with these details, ready to send to our team.</p>
+        </form>
+
+        <div class="card success" id="success" hidden>
+          <div class="success-icon">✅</div>
+          <h2>Thank you!</h2>
+          <p>Your payment details are ready to send. Please tap <strong>Send</strong> in your email app.</p>
+          <p><strong>Our team will reach out to you after confirming your payment</strong>, usually within 24 hours, on your email or WhatsApp.</p>
+          <div class="receipt" id="receipt"></div>
+          <a class="btn btn-ghost" id="resend" href="#">Open email again</a>
+          <a class="btn btn-primary" href="calculator.html">Back to calculator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

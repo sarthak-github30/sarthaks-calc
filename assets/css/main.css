@@ -211,3 +211,18 @@ img { max-width: 100%; display: block; }
 .plan-silver { border-top: 4px solid #c0c0c0; }
 .plan-gold { border-top: 4px solid #f5c542; }
 .plan-gold.featured { border-color: #f5c542; box-shadow: 0 0 0 1px #f5c542, var(--shadow); }
+
+/* ---------- Payment details ---------- */
+.plan-summary { display: flex; align-items: center; gap: .9rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: .9rem 1rem; }
+.plan-summary .plan-icon { font-size: 2.2rem; }
+.plan-summary span { color: var(--muted); }
+.form-error { color: var(--danger); font-weight: 600; }
+.form input:invalid:not(:placeholder-shown) { border-color: var(--danger); }
+.success { text-align: center; display: grid; gap: .9rem; justify-items: center; }
+.success-icon { font-size: 3.5rem; }
+.success p { color: var(--muted); }
+.receipt { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: .5rem 1rem; }
+.receipt div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px dashed var(--border); }
+.receipt div:last-child { border-bottom: none; }
+.receipt span { color: var(--muted); }
+.receipt strong { text-align: right; overflow-wrap: anywhere; }

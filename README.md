@@ -51,6 +51,7 @@ sarthaks-calc/
 ├── calculator.html       # The calculator + paywall
 ├── pricing.html          # Pricing + FAQ
 ├── membership.html       # Bronze / Silver / Gold plans
+├── payment-details.html  # Members submit their UPI payment details
 ├── about.html  contact.html
 ├── terms.html  privacy.html  refund.html  404.html
 ├── assets/

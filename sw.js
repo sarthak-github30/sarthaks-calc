@@ -1,11 +1,11 @@
 // Service worker: makes the site installable and loads pages offline.
 // Only same-site GET requests are cached.
-const CACHE = "sarthaks-calc-v4";
+const CACHE = "sarthaks-calc-v5";
 const SHELL = [
-  "./", "index.html", "calculator.html", "pricing.html", "membership.html", "about.html", "contact.html",
+  "./", "index.html", "calculator.html", "pricing.html", "membership.html", "payment-details.html", "about.html", "contact.html",
   "terms.html", "privacy.html", "refund.html", "404.html",
   "assets/css/main.css", "assets/css/calculator.css",
-  "assets/js/main.js", "assets/js/calculator.js", "assets/js/contact.js", "assets/js/membership.js",
+  "assets/js/main.js", "assets/js/calculator.js", "assets/js/contact.js", "assets/js/membership.js", "assets/js/payment-details.js",
   "assets/img/icon.svg", "assets/img/upi-qr.png", "manifest.webmanifest",
 ];
 

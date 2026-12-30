@@ -9,10 +9,7 @@ document.querySelectorAll(".join-btn").forEach((btn) => {
     document.getElementById("join-icon").textContent = ICONS[plan];
     document.getElementById("join-title").textContent = `Join ${plan}`;
     document.getElementById("join-desc").innerHTML = `Pay <strong>₹${amount}</strong> for <strong>${months} months</strong> of unlimited answers.`;
-    const subject = `${plan} membership (₹${amount}, ${months} months)`;
-    const body = `Hi, I paid ₹${amount} for the ${plan} membership.\n\nUPI transaction ID: \nMy name: `;
-    document.getElementById("join-mail").href =
-      `mailto:Sarthakdongare03@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById("join-mail").href = `payment-details.html?plan=${plan}`;
     modal.hidden = false;
   });
 });
